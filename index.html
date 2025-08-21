@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic-Tac-Toe Fun</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <h1>🎮 Tic-Tac-Toe Party 🎉</h1>
+    <div id="game-status" aria-live="polite">😎 Player X's turn</div>
+
+    <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+      <button class="cell" data-cell aria-label="cell 1" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 2" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 3" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 4" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 5" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 6" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 7" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 8" role="gridcell"></button>
+      <button class="cell" data-cell aria-label="cell 9" role="gridcell"></button>
+    </div>
+
+    <button id="restartBtn" class="restart">🔄 Play Again</button>
+  </div>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

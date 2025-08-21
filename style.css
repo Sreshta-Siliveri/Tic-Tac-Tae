@@ -1,0 +1,112 @@
+:root{
+  --bg1:#1f005c;
+  --bg2:#5b0060;
+  --bg3:#ff8a00;
+  --glass: rgba(255,255,255,0.14);
+  --glass-strong: rgba(255,255,255,0.25);
+  --text:#ffffff;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background: radial-gradient(1200px 1200px at 10% 10%, var(--bg3), transparent 60%),
+              linear-gradient(135deg, var(--bg1), var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-container{
+  width:min(92vw, 420px);
+  background: var(--glass);
+  color: var(--text);
+  padding:28px;
+  border-radius:24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  text-align:center;
+}
+
+h1{
+  margin:0 0 10px;
+  font-size:2rem;
+  letter-spacing:.5px;
+  text-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
+
+#game-status{
+  font-weight:700;
+  font-size:1.2rem;
+  background: var(--glass-strong);
+  padding:10px 12px;
+  border-radius:12px;
+  margin:12px 0 20px;
+}
+
+.board{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+  margin:0 auto 18px;
+}
+
+.cell{
+  background: var(--glass-strong);
+  border:none;
+  border-radius:18px;
+  width:100%;
+  aspect-ratio: 1 / 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.4rem;
+  font-weight:700;
+  color: #fff;
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .2s ease, background .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25) inset, 0 6px 14px rgba(0,0,0,.15);
+  touch-action: manipulation;
+}
+
+.cell:hover{ transform: translateY(-1px) scale(1.02); }
+.cell:active{ transform: scale(.98); }
+
+.cell.taken{
+  cursor:not-allowed;
+  opacity:.95;
+}
+
+.cell.win{
+  animation: flash 900ms ease-in-out 2;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.7), 0 8px 20px rgba(0,0,0,.35);
+}
+
+@keyframes flash{
+  0%,100%{ background: var(--glass-strong); }
+  50%{ background: rgba(255,255,255,.55); }
+}
+
+.restart{
+  padding:12px 22px;
+  font-size:1.05rem;
+  font-weight:700;
+  border:none;
+  border-radius:14px;
+  background:#ffffff;
+  color:#ff2c8f;
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.restart:hover{ transform: translateY(-1px) scale(1.03); }
+.restart:active{ transform: scale(.98); }
